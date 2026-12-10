@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ficha botánica y cultural de la planta medicinal conocida como La Prodigiosa.">
+  <title>La Prodigiosa | Planta medicinal</title>
+  <style>
+    :root{
+      --forest:#183d32; --leaf:#527b58; --sage:#dce8d8; --cream:#f6f4ec;
+      --paper:#fffdf7; --ink:#26342c; --muted:#68756b; --gold:#c69b52;
+      --shadow:0 18px 45px rgba(25,55,42,.12); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+    .sans{font-family:Arial,Helvetica,sans-serif}
+    .hero{
+      min-height:590px;position:relative;overflow:hidden;display:flex;align-items:center;
+      background:linear-gradient(90deg,rgba(14,43,34,.94),rgba(14,43,34,.72) 52%,rgba(14,43,34,.12)),
+      radial-gradient(ellipse at 78% 25%,#a9bd8a 0,#607d5c 28%,#294c3a 68%,#142f27 100%);
+      color:#fff;padding:72px max(7vw,24px);
+    }
+    .hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(255,255,255,.22);border-radius:50%;right:7%;top:12%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 60px rgba(255,255,255,.025)}
+    .hero-content{max-width:690px;position:relative;z-index:1}
+    .eyebrow{letter-spacing:.22em;text-transform:uppercase;font:700 11px Arial,sans-serif;color:#d7c18f}
+    h1{font-size:clamp(3.4rem,8vw,6.8rem);line-height:.95;margin:20px 0 22px;font-weight:500;letter-spacing:-.055em}
+    .hero p{font-size:1.2rem;max-width:570px;color:#e6ece4}
+    .latin{font-style:italic;color:#e2d1a7;font-size:1.08rem}
+    .hero-art{position:absolute;right:10%;bottom:-12px;width:min(36vw,390px);height:470px;opacity:.92;z-index:1}
+    .hero-art svg{width:100%;height:100%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}
+    .nav{background:var(--paper);display:flex;justify-content:center;gap:32px;padding:15px 20px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+    .nav a{font:600 12px Arial,sans-serif;letter-spacing:.08em;text-decoration:none;color:var(--forest)}
+    main{max-width:1120px;margin:auto;padding:70px 24px}
+    section{scroll-margin-top:78px;margin-bottom:76px}
+    .section-kicker{font:700 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf)}
+    h2{font-size:clamp(2rem,4vw,3rem);font-weight:500;line-height:1.1;color:var(--forest);margin:10px 0 20px}
+    .intro{font-size:1.13rem;max-width:780px;color:#526057}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .card{background:var(--paper);border:1px solid #e6e7dc;border-radius:var(--radius);padding:25px;box-shadow:var(--shadow)}
+    .card .number{font:700 12px Arial,sans-serif;color:var(--gold);letter-spacing:.12em}
+    .card h3{color:var(--forest);font-size:1.35rem;margin:8px 0}
+    .card p{color:var(--muted);margin:0;font-size:.98rem}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+    .botanical-panel{background:var(--sage);border-radius:28px;min-height:340px;display:grid;place-items:center;padding:25px}
+    .botanical-panel svg{width:min(100%,360px);height:auto}
+    .notice{background:#f0e7d4;border-left:4px solid var(--gold);padding:22px 24px;border-radius:0 14px 14px 0;color:#594b34;margin-top:25px}
+    .steps{counter-reset:step;display:grid;gap:14px;margin-top:25px}
+    .step{display:flex;gap:17px;background:var(--paper);padding:18px 20px;border-radius:16px;border:1px solid #e8e8df}
+    .step:before{counter-increment:step;content:counter(step,decimal-leading-zero);font:700 13px Arial,sans-serif;color:var(--leaf);padding-top:4px}
+    .step strong{color:var(--forest)}
+    .accordion{border-top:1px solid #d9dfd5}
+    details{padding:18px 4px;border-bottom:1px solid #d9dfd5}
+    summary{cursor:pointer;color:var(--forest);font-weight:bold;font-size:1.08rem}
+    details p{color:var(--muted);margin-bottom:0}
+    footer{background:var(--forest);color:#e9eee7;padding:42px 24px;text-align:center}
+    footer p{max-width:760px;margin:8px auto;color:#c8d4ca;font:13px/1.7 Arial,sans-serif}
+    .pill{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 13px;font:11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .top{display:inline-block;margin-top:15px;color:#e2d1a7;text-decoration:none;font:12px Arial,sans-serif}
+    @media(max-width:760px){
+      .hero{min-height:620px;padding-top:65px;align-items:flex-start}
+      .hero-art{width:230px;height:300px;right:3%;bottom:-28px;opacity:.55}
+      .nav{gap:15px;overflow-x:auto;justify-content:flex-start}
+      .nav a{white-space:nowrap;font-size:10px}
+      .grid,.split{grid-template-columns:1fr}
+      main{padding:52px 19px}
+      section{margin-bottom:58px}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="pill">Herbolaria mexicana · Ficha botánica</span>
+      <div class="eyebrow" style="margin-top:28px">Conocimiento tradicional y naturaleza</div>
+      <h1>La<br>Prodigiosa</h1>
+      <p class="latin">Brickellia veronicifolia (Kunth) A.Gray</p>
+      <p>Una planta aromática conocida en distintas regiones de México por su presencia en la medicina tradicional, especialmente en preparaciones digestivas.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M177 458C170 355 191 248 177 106M178 335C119 274 90 220 65 155M181 287C240 231 268 179 285 113M176 391C119 365 85 328 54 283M181 370C236 337 270 300 306 251" stroke="#d9e5c7" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#91ad78" stroke="#d9e5c7" stroke-width="2">
+          <path d="M173 337C115 332 85 290 79 246C129 250 164 278 173 337Z"/>
+          <path d="M183 291C227 277 259 239 260 198C219 207 190 237 183 291Z"/>
+          <path d="M172 393C122 405 83 385 60 351C106 337 147 355 172 393Z"/>
+          <path d="M186 370C237 374 279 347 297 309C249 299 208 326 186 370Z"/>
+          <path d="M174 210C128 195 102 158 104 119C145 132 170 166 174 210Z"/>
+          <path d="M183 173C220 151 239 113 230 77C194 96 178 130 183 173Z"/>
+        </g>
+        <g fill="#d7c18f" stroke="#f2e7c9" stroke-width="2">
+          <path d="M170 110C150 93 151 66 169 50C187 67 188 91 170 110Z"/>
+          <path d="M170 111C143 110 126 91 132 68C154 70 169 87 170 111Z"/>
+          <path d="M171 111C192 92 215 94 226 114C207 130 185 128 171 111Z"/>
+          <path d="M285 119C267 103 271 81 289 67C305 83 304 105 285 119Z"/>
+          <path d="M285 119C263 119 249 102 256 82C275 84 286 98 285 119Z"/>
+          <path d="M286 119C305 104 325 108 333 127C316 141 296 137 286 119Z"/>
+          <path d="M64 160C47 143 53 123 72 111C86 128 83 148 64 160Z"/>
+          <path d="M64 160C43 162 29 147 35 127C53 128 65 141 64 160Z"/>
+        </g>
+        <g fill="#e7d6a8"><circle cx="171" cy="105" r="7"/><circle cx="286" cy="114" r="6"/><circle cx="65" cy="155" r="5"/></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav class="nav sans" aria-label="Navegación principal">
+    <a href="#descripcion">DESCRIPCIÓN</a><a href="#habitat">HÁBITAT</a><a href="#tradicion">USO TRADICIONAL</a><a href="#cuidado">PRECAUCIONES</a>
+  </nav>
+
+  <main>
+    <section id="descripcion">
+      <div class="section-kicker">01 · Identificación</div>
+      <h2>¿Qué es La Prodigiosa?</h2>
+      <p class="intro">“La Prodigiosa” es un nombre común que puede variar de una comunidad a otra. En fuentes de herbolaria mexicana suele asociarse con <em>Brickellia veronicifolia</em>, una especie de la familia Asteraceae. Para identificar una planta silvestre con seguridad es necesario revisar sus características y su procedencia; el nombre popular por sí solo no basta.</p>
+      <div class="grid">
+        <article class="card"><span class="number">A · FAMILIA</span><h3>Asteraceae</h3><p>Familia botánica que incluye numerosas hierbas y plantas con flores agrupadas en capítulos.</p></article>
+        <article class="card"><span class="number">B · TIPO</span><h3>Planta aromática</h3><p>Se describe como una hierba o subarbusto, con hojas y partes aéreas utilizadas en prácticas tradicionales.</p></article>
+        <article class="card"><span class="number">C · NOMBRE</span><h3>Nombre popular</h3><p>La denominación “prodigiosa” no es universal y puede referirse a distintas plantas según la región.</p></article>
+      </div>
+    </section>
+
+    <section id="habitat" class="split">
+      <div>
+        <div class="section-kicker">02 · Entorno natural</div>
+        <h2>¿Dónde crece?</h2>
+        <p class="intro">Las especies de <em>Brickellia</em> se encuentran principalmente en América. <em>B. veronicifolia</em> está registrada en México y puede aparecer en ambientes abiertos, matorrales y zonas de vegetación estacional.</p>
+        <p>Su presencia depende de las condiciones locales, como el tipo de suelo, la altitud, la disponibilidad de agua y el clima. No debe asumirse que todas las plantas llamadas “La Prodigiosa” pertenecen a la misma especie.</p>
+      </div>
+      <div class="botanical-panel" aria-label="Ilustración botánica decorativa de una planta">
+        <svg viewBox="0 0 320 310" role="img" aria-label="Ilustración estilizada de tallos, hojas y flores">
+          <path d="M156 290C153 219 164 149 151 38M158 226C111 184 80 142 63 95M160 190C211 157 239 119 256 74M155 262C111 245 84 220 59 190" stroke="#365f43" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g fill="#6f9469" stroke="#365f43" stroke-width="2">
+            <path d="M153 218C105 218 77 189 72 151C113 154 144 179 153 218Z"/>
+            <path d="M161 187C203 176 230 145 231 108C194 117 167 145 161 187Z"/>
+            <path d="M155 262C114 273 82 256 63 229C101 218 135 235 155 262Z"/>
+            <path d="M153 119C116 104 96 76 99 44C132 55 151 82 153 119Z"/>
+          </g>
+          <g fill="#d4b56f" stroke="#a98545" stroke-width="1.5">
+            <circle cx="151" cy="36" r="10"/><circle cx="63" cy="94" r="8"/><circle cx="256" cy="73" r="9"/>
+            <path d="M151 30C137 17 143 5 151 2C161 12 164 22 151 30Z"/>
+            <path d="M151 30C135 31 129 20 133 11C145 12 152 19 151 30Z"/>
+            <path d="M151 30C165 19 177 23 178 34C166 41 156 38 151 30Z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="tradicion">
+      <div class="section-kicker">03 · Herbolaria</div>
+      <h2>Usos en la medicina tradicional</h2>
+      <p class="intro">En la tradición herbolaria, La Prodigiosa se menciona principalmente en relación con molestias digestivas. Estos usos describen prácticas culturales; no demuestran por sí mismos que la planta sea eficaz o segura para tratar una enfermedad.</p>
+      <div class="steps">
+        <div class="step"><div><strong>Infusiones tradicionales.</strong><br>En algunas comunidades se prepara con partes de la planta para su uso tradicional.</div></div>
+        <div class="step"><div><strong>Conocimiento comunitario.</strong><br>La forma de preparación y el propósito pueden cambiar según la región y la persona que transmite el conocimiento.</div></div>
+        <div class="step"><div><strong>Investigación científica.</strong><br>La composición, eficacia y seguridad requieren estudios específicos; no debe considerarse un sustituto de atención médica.</div></div>
+      </div>
+      <div class="notice"><strong>Importante:</strong> no se incluye una receta, dosis ni recomendación de consumo. La identificación incorrecta de plantas y la automedicación con preparados herbales pueden causar daños.</div>
+    </section>
+
+    <section id="cuidado">
+      <div class="section-kicker">04 · Uso responsable</div>
+      <h2>Precauciones importantes</h2>
+      <div class="accordion">
+        <details open><summary>No recolectar sin identificar</summary><p>Evita consumir plantas silvestres basándote únicamente en su nombre común, una fotografía o una descripción. Consulta a una persona especialista en botánica.</p></details>
+        <details><summary>Las plantas también pueden tener efectos adversos</summary><p>“Natural” no significa automáticamente seguro. Las plantas pueden causar reacciones adversas o interactuar con medicamentos.</p></details>
+        <details><summary>Consulta a profesionales de salud</summary><p>Si existe una molestia o enfermedad, acude con personal de salud. No retrases una valoración médica por usar remedios tradicionales.</p></details>
+      </div>
+    </section>
+    <section>
+      <div class="section-kicker">05 · Para recordar</div>
+      <h2>Tradición que merece estudiarse</h2>
+      <p class="intro">La Prodigiosa forma parte del amplio conocimiento popular sobre las plantas medicinales de México. Documentar sus nombres, usos regionales y características botánicas ayuda a valorar ese patrimonio, siempre distinguiendo la tradición de la evidencia científica.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="eyebrow">Botánica · Cultura · Cuidado</div>
+    <h2 style="color:#fff;font-size:2rem;margin:10px 0">La Prodigiosa</h2>
+    <p>Material informativo y educativo. La identificación taxonómica debe confirmarse con fuentes botánicas y ejemplares de referencia. El contenido no constituye consejo médico ni recomienda el consumo de la planta.</p>
+    <a class="top" href="#inicio">VOLVER AL INICIO ↑</a>
+  </footer>
+  <script>
+    // Navegación suave y comportamiento accesible del acordeón.
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
